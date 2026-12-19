@@ -28,8 +28,15 @@ public class LogicScript : MonoBehaviour
     public Sprite deadBird;
     public PlayerStats playerStats;
     public GameObject nextLevelButton;
+    public GameObject startOfLevel;
 
 
+    void Start()
+    {
+        Time.timeScale = 0;
+        gameIsPaused = true;
+        startOfLevel.SetActive(true);
+    }
 
 
     void Update()
@@ -42,6 +49,13 @@ public class LogicScript : MonoBehaviour
             else
                 Pause();
         }
+    }
+
+    public void PlayLevel()
+    {
+        Time.timeScale = 1;
+        gameIsPaused = false;
+        startOfLevel.SetActive(false);
     }
 
     public void AddWeek(int week)
